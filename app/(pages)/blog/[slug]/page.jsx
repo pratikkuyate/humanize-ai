@@ -92,6 +92,15 @@ function Block({ block }) {
       </ul>
     );
   }
+  if (block.ol) {
+    return (
+      <ol className="list-decimal pl-6 space-y-2 mb-4 text-slate-600 dark:text-slate-300 leading-relaxed">
+        {block.ol.map((item, i) => (
+          <li key={i}>{renderInline(item)}</li>
+        ))}
+      </ol>
+    );
+  }
   if (block.table) {
     return (
       <div className="overflow-x-auto mb-4 rounded-xl border border-slate-200 dark:border-slate-700">
