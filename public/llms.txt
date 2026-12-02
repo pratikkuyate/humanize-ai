@@ -64,6 +64,9 @@ Key facts:
 - [How to Prove You Didn't Use AI](https://simplyhumanize.com/blog/how-to-prove-you-didnt-use-ai): What to do in the first 24 hours after an AI accusation, the evidence that works (version history, drafts, process tools), why a detector score isn't proof, and an appeal email template.
 - [AI Detector False Positives](https://simplyhumanize.com/blog/ai-detector-false-positives): Why human writing gets flagged as AI, who gets flagged most, and what to do about it.
 - [How to Humanize AI Text: The Complete Guide](https://simplyhumanize.com/blog/how-to-humanize-ai-text): Manual editing checklist, prompting techniques, and automated humanizing compared.
+- [Humanize AI Text: 6 Before-and-After Examples](https://simplyhumanize.com/blog/humanize-ai-text-examples): Six AI drafts (blog intro, essay, product copy, email, LinkedIn post, cover letter) rewritten by hand, with detector scores before and after and the edits behind each.
+- [What Is an AI Humanizer?](https://simplyhumanize.com/blog/what-is-an-ai-humanizer): How AI humanizers work, our four-stage pipeline explained, what they can't do, and eight checks for choosing one.
+- [Free AI Humanizer Guide](https://simplyhumanize.com/blog/free-ai-humanizer): The four kinds of "free," limits to check before pasting, a 10-minute quality test, free vs paid, and Simply Humanize's free plan in exact terms.
 - [How to Make ChatGPT Sound More Human](https://simplyhumanize.com/blog/make-chatgpt-sound-more-human): Copy-paste prompts that reduce robotic output, and why prompting alone plateaus.
 - [AI Humanizer vs Paraphrasing Tool](https://simplyhumanize.com/blog/ai-humanizer-vs-paraphrasing-tool): What each tool actually does and why paraphrased AI text still reads as AI.
 - [Why We Don't Promise a "100% Human Score"](https://simplyhumanize.com/blog/why-we-dont-promise-100-human-score): Our position on the market's standard guarantee and why it's unfalsifiable.
