@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { languages, languageAlternates } from "@/lib/languages";
+import { detectorPageFor } from "@/lib/detectorPages";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://simplyhumanize.com").replace(/\/$/, "");
@@ -69,6 +70,8 @@ export default async function LanguagePage({ params }) {
 
   const { page } = l;
   const siblings = languages.filter((x) => x.slug !== l.slug);
+  // Languages with their own detector page (lib/detectorPages.js) link to it.
+  const detector = detectorPageFor(l.slug);
 
   return (
     <div lang={l.hreflang}>
@@ -100,6 +103,25 @@ export default async function LanguagePage({ params }) {
             {page.tryFree}
           </p>
           <HumanizerTool />
+
+          {detector && (
+            <Link
+              href={detector.path}
+              className="group mt-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 rounded-2xl border border-violet-200 dark:border-violet-800 bg-violet-50 dark:bg-violet-950/30 p-5 hover:border-violet-400 dark:hover:border-violet-500 transition-colors"
+            >
+              <div className="flex-1">
+                <p className="text-base font-semibold text-slate-900 dark:text-white">
+                  {detector.landingPromo.heading}
+                </p>
+                <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                  {detector.landingPromo.body}
+                </p>
+              </div>
+              <span className="shrink-0 text-sm font-semibold text-violet-600 dark:text-violet-400 group-hover:underline">
+                {detector.landingPromo.cta}
+              </span>
+            </Link>
+          )}
         </div>
       </section>
 
