@@ -2,6 +2,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { ExternalLink, renderInline, plainText } from "@/components/InlineText";
+import { detectorPages, detectorAlternates } from "@/lib/detectorPages";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://simplyhumanize.com").replace(/\/$/, "");
 
@@ -18,7 +19,11 @@ export const metadata = {
   title: "Free AI Content Detector — No Sign-Up",
   description:
     "Free AI content detector that explains its score: sentence uniformity, clichés, hedging and more. Runs in your browser — no sign-up, nothing uploaded.",
-  alternates: { canonical: `${siteUrl}/tools/ai-content-detector` },
+  alternates: {
+    canonical: `${siteUrl}/tools/ai-content-detector`,
+    // Same detector, scored with French / Portuguese word lists.
+    languages: detectorAlternates(siteUrl),
+  },
   openGraph: {
     title: "Free AI Content Detector — No Sign-Up",
     description:
@@ -132,6 +137,23 @@ export default function AiContentDetectorPage() {
             Check your text — instant, in your browser
           </p>
           <AiDetectorTool />
+          <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
+            Checking text in another language? This page is tuned for English. Use{" "}
+            {detectorPages.map((d, i) => (
+              <span key={d.path}>
+                {i > 0 && " or "}
+                <Link
+                  href={d.path}
+                  hrefLang={d.hreflang}
+                  lang={d.hreflang}
+                  className="text-violet-600 dark:text-violet-400 hover:underline font-medium"
+                >
+                  {d.breadcrumbLabel} ({d.nativeName})
+                </Link>
+              </span>
+            ))}
+            .
+          </p>
         </div>
       </section>
 

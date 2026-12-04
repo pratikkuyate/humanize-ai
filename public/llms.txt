@@ -32,6 +32,8 @@ Key facts:
 - [Claude Watermark Remover](https://simplyhumanize.com/tools/claude-watermark-remover): Free browser-based remover for the hidden Unicode characters Claude leaves in copied text (narrow no-break spaces, zero-width characters, Unicode tag characters). Explains what the "Claude watermark" actually is; nothing is uploaded.
 - [Em Dash Remover](https://simplyhumanize.com/tools/em-dash-remover): Free browser-based tool that replaces em dashes in AI text with commas, parentheses, periods or a spaced hyphen. Handles paired dashes around an aside; leaves number ranges such as 2019–2024 alone. Nothing is uploaded.
 - [Invisible Character Remover](https://simplyhumanize.com/tools/invisible-character-remover): Free browser-based tool that finds and strips zero-width spaces, no-break spaces, byte order marks, direction marks and Unicode tag characters from any text, listing each character found. Keeps emoji joiners intact; nothing is uploaded.
+- [Détecteur IA (French AI detector)](https://simplyhumanize.com/fr/detecteur-ia): The same free browser-based detector, scored with French word lists (formulas like « il convient de souligner », connector chains, être-passives) and a French interface. Nothing is uploaded.
+- [Detector de IA (Portuguese AI detector)](https://simplyhumanize.com/pt/detector-de-ia): The same free browser-based detector, scored with Portuguese word lists (formulas like «vale ressaltar que», connector chains, ser-passives) and a Portuguese interface. Nothing is uploaded.
 - [All free tools](https://simplyhumanize.com/tools): Hub page listing every free Simply Humanize tool, with what each one does and when to use it.
 
 ## Humanize by AI model

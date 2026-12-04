@@ -5,17 +5,10 @@ import Link from "next/link";
 import { scoreText } from "@/lib/aiScore";
 import { countWords } from "@/lib/wordCount";
 import { track, wordBucket } from "@/lib/analytics";
+import { detectorUi } from "@/lib/detectorUi";
 
-/**
- * Sample passages so users can try the detector instantly. The first is written
- * with classic AI tells (uniform rhythm, clichés, formulaic transitions); the
- * second is deliberately human (varied sentences, direct voice) for contrast.
- */
-const SAMPLE_TEXTS = [
-  `In today's fast-paced digital landscape, remote work has become increasingly prevalent across numerous industries. It is important to note that effective time management plays a crucial role in maximizing productivity. Furthermore, leveraging the right tools can significantly enhance collaboration among team members. By establishing clear boundaries and maintaining a structured routine, individuals can navigate the challenges of working from home. In conclusion, remote work offers a multitude of benefits, provided that one implements the appropriate strategies to stay focused and engaged.`,
-
-  `I switched to working from home three years ago. Honestly? The first month was rough. I'd roll out of bed at 8:55 for a 9:00 call, still half-asleep, coffee in hand. What fixed it wasn't some productivity app. It was a walk. Twenty minutes around the block before I open my laptop, every single day. Sounds small. It changed everything. Now I actually log off at six instead of drifting until midnight.`,
-];
+// Interface text and the sample passages (one written with AI tells, one
+// deliberately human) live in lib/detectorUi.js, one set per language.
 
 /** strength (0=human, 1=AI) → tailwind color classes */
 function strengthColor(strength) {
@@ -47,7 +40,12 @@ function scoreTone(score) {
   };
 }
 
-export default function AiDetectorTool() {
+/**
+ * @param {{ lang?: "en" | "fr" | "pt" }} props  which word lists the scorer
+ *   uses and which language the interface speaks. Defaults to English.
+ */
+export default function AiDetectorTool({ lang = "en" }) {
+  const ui = detectorUi[lang] ?? detectorUi.en;
   const [text, setText] = useState("");
   const [result, setResult] = useState(null);
   const sampleIndex = useState(() => ({ i: 0 }))[0];
@@ -59,19 +57,20 @@ export default function AiDetectorTool() {
 
   function handleAnalyze() {
     if (!canAnalyze) return;
-    const next = scoreText(text);
+    const next = scoreText(text, lang);
     setResult(next);
     track("detector_run", {
       words: wordBucket(wordCount),
       score: next.tooShort ? undefined : next.score,
+      lang,
     });
   }
 
   function loadSample() {
-    setText(SAMPLE_TEXTS[sampleIndex.i % SAMPLE_TEXTS.length]);
+    setText(ui.samples[sampleIndex.i % ui.samples.length]);
     sampleIndex.i += 1;
     setResult(null);
-    track("sample_loaded", { tool: "detect" });
+    track("sample_loaded", { tool: "detect", lang });
   }
 
   function handleKeyDown(e) {
@@ -91,7 +90,7 @@ export default function AiDetectorTool() {
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-violet-500" />
             <h2 className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-              Your text
+              {ui.yourText}
             </h2>
           </div>
           <div className="flex items-center gap-3">
@@ -100,7 +99,7 @@ export default function AiDetectorTool() {
               onClick={loadSample}
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold text-white shadow-md shadow-violet-500/30 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 hover:scale-105 active:scale-95 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
             >
-              Try a sample
+              {ui.trySample}
             </button>
             <span className="hidden sm:inline text-xs text-slate-400 dark:text-slate-500">
               Ctrl+Enter
@@ -112,23 +111,23 @@ export default function AiDetectorTool() {
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Paste text to check for AI writing patterns. Nothing is uploaded — analysis runs entirely in your browser."
+          placeholder={ui.placeholder}
           className="w-full min-h-[300px] sm:min-h-[420px] resize-none p-5 text-sm leading-relaxed bg-transparent text-slate-700 dark:text-slate-300 placeholder:text-slate-300 dark:placeholder:text-slate-600 focus:outline-none"
         />
 
         <div className="px-5 py-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-4">
           <span className="text-xs text-slate-400 dark:text-slate-500">
             <span className="text-slate-600 dark:text-slate-400">
-              {wordCount.toLocaleString()}
+              {wordCount.toLocaleString(ui.numberLocale)}
             </span>{" "}
-            words
+            {ui.words}
           </span>
           <button
             onClick={handleAnalyze}
             disabled={!canAnalyze}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-150 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed bg-violet-600 hover:bg-violet-700 active:bg-violet-800 text-white shadow-sm shadow-violet-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
           >
-            Analyze text
+            {ui.analyze}
           </button>
         </div>
       </div>
@@ -144,7 +143,7 @@ export default function AiDetectorTool() {
               </svg>
             </div>
             <p className="text-sm text-slate-400 dark:text-slate-500 max-w-xs">
-              Paste your text and click <strong className="text-slate-600 dark:text-slate-300">Analyze text</strong> to see an AI-pattern breakdown.
+              {ui.emptyBefore}<strong className="text-slate-600 dark:text-slate-300">{ui.analyze}</strong>{ui.emptyAfter}
             </p>
           </div>
         )}
@@ -152,8 +151,7 @@ export default function AiDetectorTool() {
         {result && result.tooShort && (
           <div className="h-full flex flex-col items-center justify-center text-center py-16">
             <p className="text-sm text-amber-600 dark:text-amber-400 max-w-xs">
-              Add at least ~40 words for a meaningful result. Short snippets don't
-              carry enough signal to analyze reliably.
+              {ui.tooShort}
             </p>
           </div>
         )}
@@ -184,7 +182,7 @@ export default function AiDetectorTool() {
               <div>
                 <p className={`text-sm font-bold ${tone.text}`}>{result.label}</p>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  AI-pattern score · {result.wordCount.toLocaleString()} words, {result.sentenceCount} sentences
+                  {ui.scoreMeta(result.wordCount.toLocaleString(ui.numberLocale), result.sentenceCount)}
                 </p>
               </div>
             </div>
@@ -212,25 +210,22 @@ export default function AiDetectorTool() {
             {/* Funnel CTA */}
             {result.score >= 40 && (
               <Link
-                href="/#tool"
+                href={ui.humanizeHref}
                 onClick={() => {
-                  track("detector_to_humanizer", { score: result.score });
+                  track("detector_to_humanizer", { score: result.score, lang });
                   try {
                     sessionStorage.setItem("humanize_prefill", text);
                   } catch {}
                 }}
                 className="mt-5 flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 text-white text-sm font-semibold hover:from-violet-700 hover:to-indigo-700 transition-all shadow-sm"
               >
-                Reads as AI? Humanize it free →
+                {ui.cta}
               </Link>
             )}
 
             {/* Honest disclaimer */}
             <p className="mt-4 text-[11px] leading-relaxed text-slate-400 dark:text-slate-500">
-              This is a transparent writing-style heuristic, not a verdict on
-              authorship. It flags patterns common in AI text — it is not affiliated
-              with GPTZero, Turnitin, or other detectors, which use different methods.
-              Use it to improve your writing, not to prove who wrote something.
+              {ui.disclaimer}
             </p>
           </div>
         )}

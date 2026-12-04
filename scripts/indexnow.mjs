@@ -1,6 +1,7 @@
 import { useCases } from "../lib/useCases.js";
 import { aiModels } from "../lib/aiModels.js";
 import { languages } from "../lib/languages.js";
+import { detectorPages } from "../lib/detectorPages.js";
 import { posts } from "../lib/posts/index.js";
 
 const HOST = "simplyhumanize.com";
@@ -28,6 +29,7 @@ const urlList = [
   ...useCases.map((uc) => `/ai-humanizer-for/${uc.slug}`),
   ...aiModels.map((m) => m.urlPath),
   ...languages.map((l) => `/${l.slug}`),
+  ...detectorPages.map((d) => d.path),
   ...posts.map((p) => `/blog/${p.slug}`),
 ].map((p) => `${BASE}${p}`);
 
