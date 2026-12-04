@@ -12,6 +12,8 @@ const pageLinks = [
 
 const toolLinks = [
   { label: "AI Content Detector", href: "/tools/ai-content-detector" },
+  { label: "Détecteur IA (FR)", href: "/fr/detecteur-ia", hrefLang: "fr" },
+  { label: "Detector de IA (PT)", href: "/pt/detector-de-ia", hrefLang: "pt" },
   { label: "Claude Watermark Remover", href: "/tools/claude-watermark-remover" },
   { label: "Em Dash Remover", href: "/tools/em-dash-remover" },
   { label: "Invisible Character Remover", href: "/tools/invisible-character-remover" },
@@ -72,7 +74,13 @@ export default function SiteFooter() {
             </p>
             <nav className="flex flex-col gap-1.5">
               {toolLinks.map((link) => (
-                <Link key={link.href} href={link.href} className={linkClass}>
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  hrefLang={link.hrefLang}
+                  lang={link.hrefLang}
+                  className={linkClass}
+                >
                   {link.label}
                 </Link>
               ))}
