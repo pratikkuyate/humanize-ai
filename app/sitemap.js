@@ -1,6 +1,7 @@
 import { useCases } from "@/lib/useCases";
 import { aiModels } from "@/lib/aiModels";
 import { languages } from "@/lib/languages";
+import { detectorPages } from "@/lib/detectorPages";
 import { posts } from "@/lib/posts";
 
 /**
@@ -17,7 +18,7 @@ const staticPages = [
   { path: "/terms", lastUpdated: "2026-11-02", changeFrequency: "monthly", priority: 0.3 },
   { path: "/use-cases", lastUpdated: "2026-11-02", changeFrequency: "monthly", priority: 0.6 },
   { path: "/tools", lastUpdated: "2026-11-02", changeFrequency: "monthly", priority: 0.6 },
-  { path: "/tools/ai-content-detector", lastUpdated: "2026-11-02", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/tools/ai-content-detector", lastUpdated: "2026-12-04", changeFrequency: "monthly", priority: 0.8 },
   { path: "/tools/claude-watermark-remover", lastUpdated: "2026-11-02", changeFrequency: "monthly", priority: 0.8 },
   { path: "/tools/em-dash-remover", lastUpdated: "2026-11-02", changeFrequency: "monthly", priority: 0.8 },
   { path: "/tools/invisible-character-remover", lastUpdated: "2026-11-02", changeFrequency: "monthly", priority: 0.8 },
@@ -49,6 +50,12 @@ export default function sitemap() {
       lastModified: new Date(l.lastUpdated),
       changeFrequency: 'monthly',
       priority: 0.7,
+    })),
+    ...detectorPages.map((d) => ({
+      url: `${baseUrl}${d.path}`,
+      lastModified: new Date(d.lastUpdated),
+      changeFrequency: 'monthly',
+      priority: 0.8,
     })),
     {
       url: `${baseUrl}/blog`,
