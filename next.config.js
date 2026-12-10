@@ -1,3 +1,19 @@
+/**
+ * Language sections and the language they are written in. The root layout
+ * renders <html lang="en"> on every page, so without this header the /es, /fr,
+ * /de and /pt pages tell crawlers they are English. Bing reads the
+ * Content-Language header and the html lang attribute as language signals and
+ * gives hreflang little weight. Keep the values in step with `hreflang` in
+ * lib/languages.js. Each `/xx/:path*` pattern also matches `/xx` itself, so
+ * the landing page and its tool pages (e.g. /fr/detecteur-ia) are covered.
+ */
+const LANGUAGE_SECTIONS = [
+  { prefix: 'es', contentLanguage: 'es' },
+  { prefix: 'fr', contentLanguage: 'fr' },
+  { prefix: 'de', contentLanguage: 'de' },
+  { prefix: 'pt', contentLanguage: 'pt' },
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
@@ -32,6 +48,10 @@ const nextConfig = {
           },
         ],
       },
+      ...LANGUAGE_SECTIONS.map(({ prefix, contentLanguage }) => ({
+        source: `/${prefix}/:path*`,
+        headers: [{ key: 'Content-Language', value: contentLanguage }],
+      })),
       {
         source: '/sitemap.xml',
         headers: [
