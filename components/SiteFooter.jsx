@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { detectorPages } from "@/lib/detectorPages";
 
 const pageLinks = [
   { label: "Pricing", href: "/pricing" },
@@ -12,9 +13,12 @@ const pageLinks = [
 
 const toolLinks = [
   { label: "AI Content Detector", href: "/tools/ai-content-detector" },
-  { label: "Détecteur IA (FR)", href: "/fr/detecteur-ia", hrefLang: "fr" },
-  { label: "Detector de IA (PT)", href: "/pt/detector-de-ia", hrefLang: "pt" },
-  { label: "Detector de IA (ES)", href: "/es/detector-de-ia", hrefLang: "es" },
+  // Every localized detector, from lib/detectorPages.js so new ones appear here.
+  ...detectorPages.map((d) => ({
+    label: `${d.breadcrumbLabel} (${d.lang.toUpperCase()})`,
+    href: d.path,
+    hrefLang: d.hreflang,
+  })),
   { label: "Claude Watermark Remover", href: "/tools/claude-watermark-remover" },
   { label: "Em Dash Remover", href: "/tools/em-dash-remover" },
   { label: "Invisible Character Remover", href: "/tools/invisible-character-remover" },

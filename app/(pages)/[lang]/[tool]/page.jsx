@@ -10,8 +10,8 @@ import {
 } from "@/lib/detectorPages";
 
 /**
- * Localized free tools under a landing-page language: /fr/detecteur-ia,
- * /pt/detector-de-ia, /es/detector-de-ia. Content lives in lib/detectorPages.js; the English
+ * Localized free tools under a landing-page language, e.g. /fr/detecteur-ia,
+ * /de/ki-detektor (the full list is lib/detectorPages.js). Content lives in lib/detectorPages.js; the English
  * original is app/(pages)/tools/ai-content-detector/page.jsx.
  *
  * The URL sits under the language prefix on purpose: components/usePaywallLocale.js

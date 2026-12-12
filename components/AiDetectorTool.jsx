@@ -41,7 +41,7 @@ function scoreTone(score) {
 }
 
 /**
- * @param {{ lang?: "en" | "fr" | "pt" | "es" }} props  which word lists the scorer
+ * @param {{ lang?: "en" | "fr" | "pt" | "es" | "de" | "it" | "pl" }} props  which word lists the scorer
  *   uses and which language the interface speaks. Defaults to English.
  */
 export default function AiDetectorTool({ lang = "en" }) {
