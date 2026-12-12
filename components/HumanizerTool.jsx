@@ -4,8 +4,18 @@ import { useRef, useState } from "react";
 import HumanizerForm from "@/components/HumanizerForm";
 import HumanizedOutput from "@/components/HumanizedOutput";
 import StatsPanel from "@/components/StatsPanel";
+import { getHumanizerUi } from "@/lib/humanizerUi";
+import { numberLocale } from "@/lib/currency";
 
-export default function HumanizerTool() {
+/**
+ * @param {{ lang?: "en" | "es" | "fr" | "pt" | "de" }} props  the language the
+ *   tool speaks, set by the page (/es, /fr…) so it renders that way on the
+ *   server. Defaults to English.
+ */
+export default function HumanizerTool({ lang = "en" }) {
+  const ui = getHumanizerUi(lang);
+  const locale = numberLocale(lang);
+
   /** @type {[string | null, React.Dispatch<React.SetStateAction<string | null>>]} */
   const [humanizedText, setHumanizedText] = useState(null);
 
@@ -52,6 +62,9 @@ export default function HumanizerTool() {
           onResult={handleResult}
           onLoadingChange={handleLoadingChange}
           isLoading={isLoading}
+          ui={ui}
+          lang={lang}
+          locale={locale}
         />
 
         <HumanizedOutput
@@ -61,26 +74,21 @@ export default function HumanizerTool() {
           isLoading={isLoading}
           loadingWords={loadingWords}
           onClear={handleClear}
+          ui={ui}
+          locale={locale}
         />
       </div>
 
       {metadata && (
         <div className="mt-6 lg:w-[calc(50%-0.75rem)]">
-          <StatsPanel metadata={metadata} />
+          <StatsPanel metadata={metadata} ui={ui} locale={locale} />
         </div>
       )}
 
       {/* Feature chips */}
       {!humanizedText && !isLoading && (
         <div className="mt-10 flex flex-wrap justify-center gap-3">
-          {[
-            "Sentence variety",
-            "Natural flow",
-            "Tone improvement",
-            "Repetition removal",
-            "Rhythm & pacing",
-            "Editorial polish",
-          ].map((feature) => (
+          {ui.features.map((feature) => (
             <span
               key={feature}
               className="px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 shadow-sm"

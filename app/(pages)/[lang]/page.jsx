@@ -102,7 +102,7 @@ export default async function LanguagePage({ params }) {
           <p className="text-sm font-semibold text-violet-600 dark:text-violet-400 uppercase tracking-wider mb-4">
             {page.tryFree}
           </p>
-          <HumanizerTool />
+          <HumanizerTool lang={l.slug} />
 
           {detector && (
             <Link

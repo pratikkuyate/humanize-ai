@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { LONG_DOCUMENT_WORDS } from "@/lib/freeTier";
+import { getHumanizerUi } from "@/lib/humanizerUi";
 
 // A normal run finishes well inside this; past it, reassure rather than leave
 // a spinner that looks stuck.
@@ -14,8 +15,8 @@ function formatElapsed(seconds) {
   return `${m}:${String(s).padStart(2, "0")}`;
 }
 
-/** @param {{ words?: number }} props */
-export default function LoadingState({ words = 0 }) {
+/** @param {{ words?: number; ui?: ReturnType<typeof getHumanizerUi>; locale?: string }} props */
+export default function LoadingState({ words = 0, ui = getHumanizerUi(), locale = "en-US" }) {
   const [elapsed, setElapsed] = useState(0);
   const isLong = words > LONG_DOCUMENT_WORDS;
   // Approximate: the server packs whole paragraphs, so the real count can differ by one.
@@ -50,26 +51,25 @@ export default function LoadingState({ words = 0 }) {
 
       <div className="text-center space-y-1">
         <p className="text-slate-700 dark:text-slate-300 font-medium text-sm">
-          {isLong ? "Humanizing a long document..." : "Humanizing your content..."}
+          {isLong ? ui.humanizingLong : ui.humanizing}
         </p>
         <p className="text-slate-400 dark:text-slate-500 text-xs">
           {isLong
-            ? `${words.toLocaleString()} words, processed in about ${sections} sections`
-            : "Running 3-stage rewrite pipeline"}
+            ? ui.longSections(words.toLocaleString(locale), sections)
+            : ui.pipeline}
         </p>
       </div>
 
       {isLong ? (
         <div className="max-w-xs rounded-xl bg-violet-50 dark:bg-violet-950/40 border border-violet-100 dark:border-violet-900 px-4 py-3 text-center">
           <p className="text-xs text-violet-700 dark:text-violet-300">
-            This can take a few minutes. Keep this tab open — your result will appear here
-            when every section is done.
+            {ui.longNote}
           </p>
         </div>
       ) : (
         elapsed >= SLOW_RUN_SECONDS && (
           <p className="text-xs text-slate-500 dark:text-slate-400 text-center max-w-xs">
-            Taking a little longer than usual. Still working — no need to resubmit.
+            {ui.slowNote}
           </p>
         )
       )}
@@ -86,7 +86,7 @@ export default function LoadingState({ words = 0 }) {
       </div>
 
       <p className="text-xs tabular-nums text-slate-400 dark:text-slate-500" aria-live="off">
-        Elapsed {formatElapsed(elapsed)}
+        {ui.elapsed(formatElapsed(elapsed))}
       </p>
     </div>
   );
