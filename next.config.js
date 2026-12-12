@@ -1,7 +1,7 @@
 /**
  * Language sections and the language they are written in. The root layout
  * renders <html lang="en"> on every page, so without this header the /es, /fr,
- * /de and /pt pages tell crawlers they are English. Bing reads the
+ * /de, /pt, /it and /pl pages tell crawlers they are English. Bing reads the
  * Content-Language header and the html lang attribute as language signals and
  * gives hreflang little weight. Keep the values in step with `hreflang` in
  * lib/languages.js. Each `/xx/:path*` pattern also matches `/xx` itself, so
@@ -12,6 +12,8 @@ const LANGUAGE_SECTIONS = [
   { prefix: 'fr', contentLanguage: 'fr' },
   { prefix: 'de', contentLanguage: 'de' },
   { prefix: 'pt', contentLanguage: 'pt' },
+  { prefix: 'it', contentLanguage: 'it' },
+  { prefix: 'pl', contentLanguage: 'pl' },
 ];
 
 /** @type {import('next').NextConfig} */

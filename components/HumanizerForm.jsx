@@ -15,6 +15,7 @@ import { usePaywall } from "@/components/usePaywall";
 import { track, wordBucket } from "@/lib/analytics";
 import { saveDraft, takeDraft } from "@/lib/upgradeDraft";
 import { getHumanizerUi } from "@/lib/humanizerUi";
+import { formatCount } from "@/lib/currency";
 
 // Sample passages (deliberately AI-sounding, one set per language) live in
 // lib/humanizerUi.js with the rest of the tool's text.
@@ -311,18 +312,18 @@ export default function HumanizerForm({
                     : "text-slate-600 dark:text-slate-400"
                 }
               >
-                {wordCount.toLocaleString(locale)}
+                {formatCount(wordCount, locale)}
               </span>
               {!isPro && (
                 <span className="text-slate-300 dark:text-slate-600">
-                  /{FREE_MAX_WORDS.toLocaleString(locale)}
+                  /{formatCount(FREE_MAX_WORDS, locale)}
                 </span>
               )}{" "}
               {ui.words}
             </span>
             <span className="text-slate-300 dark:text-slate-600">·</span>
             <span className={isOverCharLimit ? "text-rose-500 font-semibold" : undefined}>
-              {charCount.toLocaleString(locale)} {ui.chars}
+              {formatCount(charCount, locale)} {ui.chars}
             </span>
           </div>
 
@@ -360,7 +361,7 @@ export default function HumanizerForm({
 
         {isOverCharLimit && !error && (
           <p className="text-xs text-rose-600 dark:text-rose-400">
-            {ui.overChars(MAX_CHARACTERS.toLocaleString(locale))}
+            {ui.overChars(formatCount(MAX_CHARACTERS, locale))}
           </p>
         )}
 

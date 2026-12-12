@@ -5,6 +5,7 @@ import LoadingState from "./LoadingState";
 import { track } from "@/lib/analytics";
 import { usePaywall } from "@/components/usePaywall";
 import { getHumanizerUi } from "@/lib/humanizerUi";
+import { formatCount } from "@/lib/currency";
 
 /**
  * What /api/humanize returns when only part of the text was humanized: a
@@ -101,7 +102,7 @@ export default function HumanizedOutput({
           </h2>
           {humanizedText && (
             <span className="text-xs text-slate-400 dark:text-slate-500">
-              {wordCount.toLocaleString(locale)} {ui.words}
+              {formatCount(wordCount, locale)} {ui.words}
             </span>
           )}
         </div>

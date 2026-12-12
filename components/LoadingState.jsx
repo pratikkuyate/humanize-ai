@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { LONG_DOCUMENT_WORDS } from "@/lib/freeTier";
 import { getHumanizerUi } from "@/lib/humanizerUi";
+import { formatCount } from "@/lib/currency";
 
 // A normal run finishes well inside this; past it, reassure rather than leave
 // a spinner that looks stuck.
@@ -55,7 +56,7 @@ export default function LoadingState({ words = 0, ui = getHumanizerUi(), locale 
         </p>
         <p className="text-slate-400 dark:text-slate-500 text-xs">
           {isLong
-            ? ui.longSections(words.toLocaleString(locale), sections)
+            ? ui.longSections(formatCount(words, locale), sections)
             : ui.pipeline}
         </p>
       </div>

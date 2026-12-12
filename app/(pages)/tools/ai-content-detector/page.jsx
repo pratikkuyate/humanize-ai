@@ -21,7 +21,7 @@ export const metadata = {
     "Free AI content detector that explains its score: sentence uniformity, clichés, hedging and more. Runs in your browser — no sign-up, nothing uploaded.",
   alternates: {
     canonical: `${siteUrl}/tools/ai-content-detector`,
-    // Same detector, scored with French / Portuguese word lists.
+    // Same detector, scored with French / Portuguese / Spanish word lists.
     languages: detectorAlternates(siteUrl),
   },
   openGraph: {
@@ -141,7 +141,7 @@ export default function AiContentDetectorPage() {
             Checking text in another language? This page is tuned for English. Use{" "}
             {detectorPages.map((d, i) => (
               <span key={d.path}>
-                {i > 0 && " or "}
+                {i > 0 && (i === detectorPages.length - 1 ? " or " : ", ")}
                 <Link
                   href={d.path}
                   hrefLang={d.hreflang}

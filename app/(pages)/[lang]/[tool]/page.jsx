@@ -11,10 +11,10 @@ import {
 
 /**
  * Localized free tools under a landing-page language: /fr/detecteur-ia,
- * /pt/detector-de-ia. Content lives in lib/detectorPages.js; the English
+ * /pt/detector-de-ia, /es/detector-de-ia. Content lives in lib/detectorPages.js; the English
  * original is app/(pages)/tools/ai-content-detector/page.jsx.
  *
- * The URL sits under /fr or /pt on purpose: components/usePaywallLocale.js
+ * The URL sits under the language prefix on purpose: components/usePaywallLocale.js
  * reads that prefix, so a visitor who goes on from here to the humanizer
  * keeps a paywall in their own language.
  */

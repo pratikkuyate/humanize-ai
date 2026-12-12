@@ -8,7 +8,7 @@ import { getHumanizerUi } from "@/lib/humanizerUi";
 import { numberLocale } from "@/lib/currency";
 
 /**
- * @param {{ lang?: "en" | "es" | "fr" | "pt" | "de" }} props  the language the
+ * @param {{ lang?: "en" | "es" | "fr" | "pt" | "de" | "it" | "pl" }} props  the language the
  *   tool speaks, set by the page (/es, /fr…) so it renders that way on the
  *   server. Defaults to English.
  */

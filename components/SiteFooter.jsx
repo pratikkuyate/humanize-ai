@@ -14,6 +14,7 @@ const toolLinks = [
   { label: "AI Content Detector", href: "/tools/ai-content-detector" },
   { label: "Détecteur IA (FR)", href: "/fr/detecteur-ia", hrefLang: "fr" },
   { label: "Detector de IA (PT)", href: "/pt/detector-de-ia", hrefLang: "pt" },
+  { label: "Detector de IA (ES)", href: "/es/detector-de-ia", hrefLang: "es" },
   { label: "Claude Watermark Remover", href: "/tools/claude-watermark-remover" },
   { label: "Em Dash Remover", href: "/tools/em-dash-remover" },
   { label: "Invisible Character Remover", href: "/tools/invisible-character-remover" },
@@ -32,6 +33,8 @@ const languageLinks = [
   { label: "Français", href: "/fr", hrefLang: "fr" },
   { label: "Deutsch", href: "/de", hrefLang: "de" },
   { label: "Português", href: "/pt", hrefLang: "pt" },
+  { label: "Italiano", href: "/it", hrefLang: "it" },
+  { label: "Polski", href: "/pl", hrefLang: "pl" },
 ];
 
 const linkClass =

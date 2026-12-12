@@ -1,6 +1,7 @@
 "use client";
 
 import { getHumanizerUi } from "@/lib/humanizerUi";
+import { formatCount } from "@/lib/currency";
 
 /**
  * @param {{
@@ -32,7 +33,7 @@ export default function StatsPanel({ metadata, ui = getHumanizerUi(), locale = "
   const stats = [
     {
       label: ui.sentences,
-      value: sentenceCount.toLocaleString(locale),
+      value: formatCount(sentenceCount, locale),
       description: ui.sentencesDesc,
     },
     {
