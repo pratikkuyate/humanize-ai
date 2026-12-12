@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import LoadingState from "./LoadingState";
 import { track } from "@/lib/analytics";
 import { usePaywall } from "@/components/usePaywall";
+import { getHumanizerUi } from "@/lib/humanizerUi";
 
 /**
  * What /api/humanize returns when only part of the text was humanized: a
@@ -27,6 +28,8 @@ import { usePaywall } from "@/components/usePaywall";
  *   loadingWords?: number;
  *   onClear: () => void;
  *   onUnlock?: () => void;
+ *   ui?: ReturnType<typeof getHumanizerUi>;
+ *   locale?: string;
  * }} props
  */
 export default function HumanizedOutput({
@@ -36,6 +39,8 @@ export default function HumanizedOutput({
   loadingWords = 0,
   onClear,
   onUnlock,
+  ui = getHumanizerUi(),
+  locale = "en-US",
 }) {
   const [copied, setCopied] = useState(false);
   // Language and currency for the unlock prompt under a partial result.
@@ -92,11 +97,11 @@ export default function HumanizedOutput({
         <div className="flex items-center gap-2">
           <div className="w-2 h-2 rounded-full bg-emerald-500" />
           <h2 className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-            Humanized Content
+            {ui.outputTitle}
           </h2>
           {humanizedText && (
             <span className="text-xs text-slate-400 dark:text-slate-500">
-              {wordCount.toLocaleString()} words
+              {wordCount.toLocaleString(locale)} {ui.words}
             </span>
           )}
         </div>
@@ -110,17 +115,17 @@ export default function HumanizedOutput({
               disabled:opacity-40 disabled:cursor-not-allowed
               bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300
               hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95"
-            title="Copy to clipboard"
+            title={ui.copyTitle}
           >
             {copied ? (
               <>
                 <CheckIcon />
-                Copied!
+                {ui.copied}
               </>
             ) : (
               <>
                 <CopyIcon />
-                Copy
+                {ui.copy}
               </>
             )}
           </button>
@@ -133,10 +138,10 @@ export default function HumanizedOutput({
               bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300
               hover:bg-rose-50 dark:hover:bg-rose-950 hover:text-rose-600 dark:hover:text-rose-400
               active:scale-95"
-            title="Clear output"
+            title={ui.clearTitle}
           >
             <TrashIcon />
-            Clear
+            {ui.clear}
           </button>
         </div>
       </div>
@@ -144,7 +149,7 @@ export default function HumanizedOutput({
       {/* Body — scrolls inside the card, so the card itself never outgrows the screen */}
       <div className="flex-1 min-h-0 relative overflow-auto">
         {isLoading ? (
-          <LoadingState words={loadingWords} />
+          <LoadingState words={loadingWords} ui={ui} locale={locale} />
         ) : humanizedText ? (
           <div className="p-5">
             <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 whitespace-pre-wrap">
@@ -158,12 +163,12 @@ export default function HumanizedOutput({
               <SparkleIcon />
             </div>
             <p className="text-sm font-medium text-slate-400 dark:text-slate-500">
-              Your humanized content will appear here
+              {ui.emptyTitle}
             </p>
             <p className="text-xs text-slate-300 dark:text-slate-600 max-w-xs">
-              Paste AI-generated text on the left and click{" "}
-              <span className="text-violet-500 font-medium">Humanize Content</span> to
-              begin.
+              {ui.emptyBefore}
+              <span className="text-violet-500 font-medium">{ui.submit}</span>
+              {ui.emptyAfter}
             </p>
           </div>
         )}

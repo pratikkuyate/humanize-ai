@@ -14,20 +14,10 @@ import UpgradeModal from "@/components/UpgradeModal";
 import { usePaywall } from "@/components/usePaywall";
 import { track, wordBucket } from "@/lib/analytics";
 import { saveDraft, takeDraft } from "@/lib/upgradeDraft";
+import { getHumanizerUi } from "@/lib/humanizerUi";
 
-/**
- * Deliberately AI-sounding sample passages so users can try the tool without
- * sourcing text elsewhere. Each is written with the tell-tale markers of AI
- * output (clichés, uniform rhythm, formulaic transitions) so the before/after
- * contrast is clear. Clicking the sample button cycles through them.
- */
-const SAMPLE_TEXTS = [
-  `In today's fast-paced digital landscape, remote work has become increasingly prevalent across numerous industries. It is important to note that effective time management plays a crucial role in maximizing productivity. Furthermore, leveraging the right tools can significantly enhance collaboration among team members. By establishing clear boundaries and maintaining a structured routine, individuals can navigate the challenges of working from home. In conclusion, remote work offers a multitude of benefits, provided that one implements the appropriate strategies to stay focused and engaged.`,
-
-  `Search engine optimization is a fundamental component of any successful digital marketing strategy. In order to improve your website's visibility, it is essential to focus on creating high-quality, relevant content that resonates with your target audience. Additionally, optimizing your meta tags, headings, and keywords can greatly impact your search rankings. Moreover, building a robust network of backlinks serves to establish authority and credibility. Ultimately, a comprehensive SEO approach will drive organic traffic and foster long-term growth for your online presence.`,
-
-  `Maintaining a healthy lifestyle is of paramount importance in our modern society. It is widely acknowledged that regular physical activity, combined with a balanced diet, contributes significantly to overall well-being. Furthermore, adequate sleep and effective stress management are crucial factors that should not be overlooked. By making conscious choices and adopting sustainable habits, individuals can enhance their quality of life. In essence, prioritizing one's health is an investment that yields invaluable returns in the long run.`,
-];
+// Sample passages (deliberately AI-sounding, one set per language) live in
+// lib/humanizerUi.js with the rest of the tool's text.
 
 /**
  * @param {{
@@ -39,13 +29,24 @@ const SAMPLE_TEXTS = [
  *   }) => void;
  *   onLoadingChange: (loading: boolean, words?: number) => void;
  *   isLoading: boolean;
+ *   ui?: ReturnType<typeof getHumanizerUi>;
+ *   lang?: string;
+ *   locale?: string;
  * }} props
  *
  * `ref.openUpgrade()` lets the output panel's unlock button open the same
  * upgrade dialog this form owns, so checkout, the saved draft, and the re-run
  * after payment all live in one place.
  */
-export default function HumanizerForm({ ref, onResult, onLoadingChange, isLoading }) {
+export default function HumanizerForm({
+  ref,
+  onResult,
+  onLoadingChange,
+  isLoading,
+  ui = getHumanizerUi(),
+  lang = "en",
+  locale = "en-US",
+}) {
   const [text, setText] = useState("");
   const [error, setError] = useState("");
   const [upgrade, setUpgrade] = useState(null);
@@ -134,10 +135,10 @@ export default function HumanizerForm({ ref, onResult, onLoadingChange, isLoadin
   /** Fill the textarea with a sample AI passage; cycles on repeat clicks. */
   function loadSample() {
     if (isLoading) return;
-    setText(SAMPLE_TEXTS[sampleIndexRef.current % SAMPLE_TEXTS.length]);
+    setText(ui.samples[sampleIndexRef.current % ui.samples.length]);
     sampleIndexRef.current += 1;
     if (error) setError("");
-    track("sample_loaded", { tool: "humanize" });
+    track("sample_loaded", { tool: "humanize", lang });
   }
 
   async function handleSubmit() {
@@ -180,7 +181,15 @@ export default function HumanizerForm({ ref, onResult, onLoadingChange, isLoadin
 
       if (!data.success) {
         track("humanize_error", { status: response.status, words });
-        setError(data.error ?? "An unexpected error occurred.");
+        // The API writes its errors in English. Other languages get their own
+        // wording for the two cases a visitor can hit: busy, or anything else.
+        setError(
+          lang === "en"
+            ? data.error ?? ui.errorGeneric
+            : response.status === 503
+            ? ui.errorBusy
+            : ui.errorGeneric
+        );
         return;
       }
 
@@ -208,7 +217,7 @@ export default function HumanizerForm({ ref, onResult, onLoadingChange, isLoadin
       });
     } catch {
       track("humanize_error", { status: 0, words });
-      setError("Network error. Please check your connection and try again.");
+      setError(ui.errorNetwork);
     } finally {
       onLoadingChange(false);
     }
@@ -230,7 +239,7 @@ export default function HumanizerForm({ ref, onResult, onLoadingChange, isLoadin
         <div className="flex items-center gap-2">
           <div className="w-2 h-2 rounded-full bg-violet-500" />
           <h2 className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-            AI Generated Content
+            {ui.inputTitle}
           </h2>
         </div>
         <div className="flex items-center gap-3">
@@ -247,10 +256,10 @@ export default function HumanizerForm({ ref, onResult, onLoadingChange, isLoadin
               ${charCount === 0 && !isLoading ? "animate-attention" : ""}`}
           >
             <SparkleIcon />
-            Try a sample
+            {ui.trySample}
           </button>
           <span className="hidden sm:inline text-xs text-slate-400 dark:text-slate-500">
-            Ctrl+Enter to submit
+            {ui.shortcut}
           </span>
         </div>
       </div>
@@ -262,7 +271,7 @@ export default function HumanizerForm({ ref, onResult, onLoadingChange, isLoadin
           onChange={handleChange}
           onKeyDown={handleKeyDown}
           disabled={isLoading}
-          placeholder="Paste your AI-generated content here..."
+          placeholder={ui.placeholder}
           className={`w-full h-full min-h-[300px] sm:min-h-[500px] lg:min-h-0 resize-none p-5 text-sm leading-relaxed
             bg-transparent text-slate-700 dark:text-slate-300
             placeholder:text-slate-300 dark:placeholder:text-slate-600
@@ -302,18 +311,18 @@ export default function HumanizerForm({ ref, onResult, onLoadingChange, isLoadin
                     : "text-slate-600 dark:text-slate-400"
                 }
               >
-                {wordCount.toLocaleString()}
+                {wordCount.toLocaleString(locale)}
               </span>
               {!isPro && (
                 <span className="text-slate-300 dark:text-slate-600">
-                  /{FREE_MAX_WORDS.toLocaleString()}
+                  /{FREE_MAX_WORDS.toLocaleString(locale)}
                 </span>
               )}{" "}
-              words
+              {ui.words}
             </span>
             <span className="text-slate-300 dark:text-slate-600">·</span>
             <span className={isOverCharLimit ? "text-rose-500 font-semibold" : undefined}>
-              {charCount.toLocaleString()} chars
+              {charCount.toLocaleString(locale)} {ui.chars}
             </span>
           </div>
 
@@ -331,12 +340,12 @@ export default function HumanizerForm({ ref, onResult, onLoadingChange, isLoadin
             {isLoading ? (
               <>
                 <SpinnerIcon />
-                Humanizing...
+                {ui.submitting}
               </>
             ) : (
               <>
                 <WandIcon />
-                Humanize Content
+                {ui.submit}
               </>
             )}
           </button>
@@ -345,21 +354,19 @@ export default function HumanizerForm({ ref, onResult, onLoadingChange, isLoadin
         {/* Hint when text is too short */}
         {isTooShort && !error && (
           <p className="text-xs text-amber-600 dark:text-amber-400">
-            Please enter at least {MIN_LENGTH} characters.
+            {ui.tooShort(MIN_LENGTH)}
           </p>
         )}
 
         {isOverCharLimit && !error && (
           <p className="text-xs text-rose-600 dark:text-rose-400">
-            A single run can take up to {MAX_CHARACTERS.toLocaleString()} characters. Split the
-            document into parts and humanize each one.
+            {ui.overChars(MAX_CHARACTERS.toLocaleString(locale))}
           </p>
         )}
 
         {isLongDocument && !isLoading && !error && (
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Long document: it is processed in sections and can take a few minutes. Keep this
-            tab open until it finishes.
+            {ui.longDocument}
           </p>
         )}
       </div>
