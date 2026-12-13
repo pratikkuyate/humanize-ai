@@ -121,7 +121,7 @@ const faqs = [
   {
     question: "Does humanizing work for non-English content?",
     answer:
-      "The tool performs best on English text, where its pattern detection is strongest. Support for major languages like Spanish, French, German, and Portuguese is available, with quality strongest in widely written languages. If you work in another language, run a free test on a real sample — you’ll see the quality immediately and can judge whether it meets your bar. Language coverage expands regularly, so check the supported languages list for the current lineup.",
+      "The tool performs best on English text, where its pattern detection is strongest. Support for major languages like Spanish, French, German, Portuguese, Italian, and Polish is available, with quality strongest in widely written languages. If you work in another language, run a free test on a real sample — you’ll see the quality immediately and can judge whether it meets your bar. Language coverage expands regularly, so check the supported languages list for the current lineup.",
   },
   {
     question: "Will my SEO keywords survive the rewrite?",

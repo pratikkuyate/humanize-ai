@@ -15,7 +15,7 @@ import { usePaywall } from "@/components/usePaywall";
 import { track, wordBucket } from "@/lib/analytics";
 import { saveDraft, takeDraft } from "@/lib/upgradeDraft";
 import { getHumanizerUi } from "@/lib/humanizerUi";
-import { formatCount } from "@/lib/currency";
+import { countLabel, formatCount } from "@/lib/currency";
 
 // Sample passages (deliberately AI-sounding, one set per language) live in
 // lib/humanizerUi.js with the rest of the tool's text.
@@ -319,11 +319,12 @@ export default function HumanizerForm({
                   /{formatCount(FREE_MAX_WORDS, locale)}
                 </span>
               )}{" "}
-              {ui.words}
+              {/* The label follows the last number shown: the limit, if there is one. */}
+              {countLabel(ui.words, isPro ? wordCount : FREE_MAX_WORDS, locale)}
             </span>
             <span className="text-slate-300 dark:text-slate-600">·</span>
             <span className={isOverCharLimit ? "text-rose-500 font-semibold" : undefined}>
-              {formatCount(charCount, locale)} {ui.chars}
+              {formatCount(charCount, locale)} {countLabel(ui.chars, charCount, locale)}
             </span>
           </div>
 
