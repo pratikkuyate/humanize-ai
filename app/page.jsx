@@ -61,7 +61,7 @@ const faqs = [
   {
     question: "How do I humanize AI text?",
     answer:
-      "Three steps. First, paste your AI-generated content into the editor — any source works, from ChatGPT to Jasper. Second, click “Humanize.” Third, wait while the three-stage pipeline runs — usually well under a minute. The tool returns a rewritten version next to your original so you can compare them. Copy the result, or run it again for a fresh variation. No technical skills needed, and you can try it free without creating an account.",
+      "Three steps. First, paste your AI-generated content into the editor — any source works, from ChatGPT to Jasper. Second, click “Humanize.” Third, wait while the three-stage pipeline runs — usually under a minute. The tool returns a rewritten version next to your original so you can compare them. Copy the result, or run it again for a fresh variation. No technical skills needed, and you can try it free without creating an account.",
   },
   {
     question: "Is using an AI humanizer free?",
@@ -81,7 +81,7 @@ const faqs = [
   {
     question: "Can I humanize ChatGPT content specifically?",
     answer:
-      "Yes — ChatGPT output is the most common input the tool handles. ChatGPT has distinct habits: it loves words like “delve” and “crucial,” opens paragraphs with predictable structures, and produces very uniform sentence lengths. The humanizer is trained on exactly these patterns. Paste your ChatGPT text, and those signatures get replaced with natural, varied writing. The same applies to Claude, Gemini, Copilot, and other models — each has its own fingerprint, and the tool recognizes them all.",
+      "Yes — ChatGPT output is the most common input the tool handles. ChatGPT has distinct habits: it loves words like “delve” and “crucial,” opens paragraphs with predictable structures, and produces very uniform sentence lengths. The humanizer’s rewrite and self-critique passes are written to target exactly these patterns. Paste your ChatGPT text, and those signatures get replaced with natural, varied writing. The same applies to Claude, Gemini, Copilot, and other models — each has its own habits, and the same passes work on all of them.",
   },
   {
     question: "Will this make my content undetectable by AI detectors?",
@@ -96,7 +96,7 @@ const faqs = [
   {
     question: "How long does it take to humanize text?",
     answer:
-      "Usually somewhere between ten and thirty seconds. Every run goes through three AI passes — a rewrite, a self-critique, and a final polish — so a typical blog post (800–1,500 words) takes a little longer than a short email paragraph. Compare that to manual humanizing — editing an AI draft by hand typically takes 30–60 minutes per article — and the time savings are the whole point. For teams, the math compounds: humanizing twenty articles a month manually costs a full workday; with the tool, it costs a few minutes total.",
+      "Usually under a minute, and short pieces often come back in ten to thirty seconds. Every run goes through three AI passes — a rewrite, a self-critique, and a final polish — so a typical blog post (800–1,500 words) takes a little longer than a short email paragraph, and documents over 3,000 words are split into sections and take longer still. Compare that to manual humanizing — editing an AI draft by hand typically takes 30–60 minutes per article — and the time savings are the whole point. For teams, the math compounds: humanizing twenty articles a month manually costs a full workday; with the tool, it costs a few minutes total.",
   },
   {
     question: "What types of content can I humanize?",
@@ -106,7 +106,7 @@ const faqs = [
   {
     question: "Does the tool fix grammar mistakes too?",
     answer:
-      "Yes. Every humanizing pass includes grammar and clarity checks, so the output is clean even if your input wasn’t. Punctuation, subject-verb agreement, tense consistency, and sentence fragments all get corrected during the rewrite. This matters more than you’d expect — AI drafts contain subtle errors more often than people assume, especially in longer pieces. The text you copy out is publish-ready, not “ready for another proofreading round.”",
+      "Yes. Every humanizing pass includes grammar and clarity checks, so the output is clean even if your input wasn’t. Punctuation, subject-verb agreement, tense consistency, and sentence fragments all get corrected during the rewrite. This matters more than you’d expect — AI drafts contain subtle errors more often than people assume, especially in longer pieces. The text you copy out is clean enough that your review can focus on facts and judgment, not commas. Like any AI output, it can still contain mistakes, so give it a read before you publish.",
   },
   {
     question: "Can I choose different writing styles?",
@@ -377,7 +377,7 @@ export default function Home() {
                 <><strong>A consistent brand voice.</strong> Raw AI output sounds generic because everyone’s using the same models. Humanized content sounds like <em>you</em>.</>,
                 <><strong>Better readability.</strong> Humanized text typically scores better on readability metrics because it cuts filler and varies rhythm.</>,
                 <><strong>Stronger trust.</strong> Audiences are getting good at spotting AI text. Content that reads as authentic builds credibility instead of eroding it.</>,
-                <><strong>Faster publishing.</strong> Instead of manually editing every AI draft line by line, you get publish-ready text in seconds.</>,
+                <><strong>Faster publishing.</strong> Instead of manually editing every AI draft line by line, you get clean, natural text in seconds, ready for a final read.</>,
               ]}
             />
 
@@ -620,7 +620,7 @@ export default function Home() {
             <H3>⚡ Fast Processing</H3>
             <P>
               Speed matters when humanizing is part of your daily workflow. Paste your text and get
-              results in well under a minute — not the 30 to 60 minutes a manual editing pass
+              results usually in under a minute — not the 30 to 60 minutes a manual editing pass
               takes. Three AI passes run back to back on every request, so a 2,000-word article
               takes a little longer than a social caption, but neither keeps you waiting long.
             </P>
@@ -873,9 +873,9 @@ export default function Home() {
                   {[
                     ["Approach", "Synonym swapping", "Full voice restructuring"],
                     ["Sentence rhythm", "Unchanged (still monotone)", "Varied, natural pacing"],
-                    ["Meaning accuracy", "Often drifts", "Locked and preserved"],
+                    ["Meaning accuracy", "Often drifts", "Kept by design (check key facts)"],
                     ["Tone", "Often flattened", "Your original register kept"],
-                    ["Readability", "Frequently gets worse", "Measurably improves"],
+                    ["Readability", "Frequently gets worse", "Usually improves"],
                     ["SEO keywords", "Sometimes destroyed", "Preserved in context"],
                     ["Output feel", "“Reworded AI text”", "“A person wrote this”"],
                   ].map(([label, rewriter, humanizer]) => (

@@ -19,7 +19,6 @@ export const metadata = {
     "humanize ChatGPT text",
     "humanize Claude text",
     "AI to human text converter",
-    "bypass AI detection",
     "make AI text human",
     "AI writing humanizer",
     "free AI humanizer",
