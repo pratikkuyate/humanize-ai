@@ -45,3 +45,6 @@ package-lock.json
 
 # VS Code test output
 coverage/
+
+#audit
+simplyhumanize.com-audit
