@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { detectorPages } from "@/lib/detectorPages";
+import SocialLinks from "@/components/SocialLinks";
 
 const pageLinks = [
   { label: "Pricing", href: "/pricing" },
@@ -58,6 +59,7 @@ export default function SiteFooter() {
             <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
               Writing enhancement and editing tool
             </p>
+            <SocialLinks className="mt-4" />
           </div>
 
           {/* Pages */}

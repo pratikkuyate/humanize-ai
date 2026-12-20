@@ -3,6 +3,7 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { ExternalLink, renderInline, plainText } from "@/components/InlineText";
 import { detectorPages, detectorAlternates } from "@/lib/detectorPages";
+import { xHandle } from "@/lib/social";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://simplyhumanize.com").replace(/\/$/, "");
 
@@ -33,6 +34,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: xHandle,
+    creator: xHandle,
     title: "Free AI Content Detector — No Sign-Up",
     description:
       "Paste text and instantly see its AI writing patterns. Free, private, no sign-up.",

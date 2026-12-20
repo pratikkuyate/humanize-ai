@@ -6,6 +6,7 @@ import { getPostBySlug, clusters } from "@/lib/posts";
 import { useCasePosts } from "@/lib/internalLinks";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { renderInline, plainText } from "@/components/InlineText";
+import { xHandle } from "@/lib/social";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://simplyhumanize.com";
 
@@ -38,6 +39,8 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: "summary_large_image",
+      site: xHandle,
+      creator: xHandle,
       title: uc.metaTitle,
       description: uc.metaDescription,
     },

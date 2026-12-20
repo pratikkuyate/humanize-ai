@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import ClarityAnalytics from "../components/ClarityAnalytics";
+import { xHandle } from "../lib/social";
 
 export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://simplyhumanize.com/"),
@@ -54,8 +55,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: "@humanizerai",
-    creator: "@humanizerai",
+    site: xHandle,
+    creator: xHandle,
     images: ["/opengraph-image"],
   },
   icons: {

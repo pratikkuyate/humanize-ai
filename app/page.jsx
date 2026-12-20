@@ -6,6 +6,7 @@ import { H2, H3, P, UL } from "@/components/ProseHelpers";
 import { ExternalLink, renderInline, plainText } from "@/components/InlineText";
 import { languageAlternates } from "@/lib/languages";
 import { PASS_LIST } from "@/lib/pricing";
+import { sameAs, xHandle } from "@/lib/social";
 
 const HumanizerTool = dynamic(() => import("@/components/HumanizerTool"), {
   loading: () => (
@@ -45,6 +46,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: xHandle,
+    creator: xHandle,
     title: "AI Humanizer — Humanize AI Text Free | Simply Humanize",
     description:
       "Humanize AI text online free with instant results. Turn ChatGPT, Claude & Gemini output into natural, human-sounding writing in one click.",
@@ -215,6 +218,7 @@ const organizationJsonLd = {
   logo: `${siteUrl}/icon.svg`,
   description:
     "Free AI text humanizer tool — converts AI-generated content from ChatGPT, Claude, and Gemini into natural, human-sounding writing.",
+  sameAs,
 };
 
 export default function Home() {

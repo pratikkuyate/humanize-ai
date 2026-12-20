@@ -17,6 +17,7 @@ import {
 import { FREE_ATTEMPTS } from "@/lib/freeTier";
 import { buildPricingFaqs } from "@/lib/pricingFaq";
 import { PassPrice, FreePrice, PassPerDayFeature, PricingFaqList } from "@/components/LocalPrice";
+import { xHandle } from "@/lib/social";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://simplyhumanize.com").replace(/\/$/, "");
 const pageUrl = `${siteUrl}/pricing`;
@@ -40,6 +41,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: xHandle,
+    creator: xHandle,
     title: `Pricing — Unlimited AI Humanizing from ${CHEAPEST_PASS.priceDisplay}`,
     description: `Free forever, or unlimited for ${passesSentence}.`,
     images: ["/opengraph-image"],

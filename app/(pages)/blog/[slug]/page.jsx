@@ -5,6 +5,7 @@ import { useCases } from "@/lib/useCases";
 import { clusterUseCases } from "@/lib/internalLinks";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { renderInline, plainText } from "@/components/InlineText";
+import { xHandle } from "@/lib/social";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://simplyhumanize.com").replace(/\/$/, "");
 
@@ -32,6 +33,8 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: "summary_large_image",
+      site: xHandle,
+      creator: xHandle,
       title: post.metaTitle,
       description: post.metaDescription,
     },

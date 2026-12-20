@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { useCases } from "@/lib/useCases";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { xHandle } from "@/lib/social";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://simplyhumanize.com";
 
@@ -18,6 +19,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: xHandle,
+    creator: xHandle,
     title: "AI Humanizer Use Cases — Who Uses Simply Humanize",
     description:
       "From students to agencies — see how Simply Humanize helps every kind of writer produce natural, human-sounding content at AI speed.",

@@ -3,6 +3,7 @@ import { H2, P } from "@/components/ProseHelpers";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { ExternalLink } from "@/components/InlineText";
 import { FREE_ATTEMPTS, FREE_MAX_WORDS } from "@/lib/freeTier";
+import { xHandle } from "@/lib/social";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://simplyhumanize.com";
 
@@ -20,6 +21,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: xHandle,
+    creator: xHandle,
     title: "About Simply Humanize",
     description:
       "Learn about Simply Humanize — a free tool that rewrites AI-generated text from ChatGPT, Claude, and Gemini into natural, human-sounding writing.",

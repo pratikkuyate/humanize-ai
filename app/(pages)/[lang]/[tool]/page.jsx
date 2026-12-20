@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { renderInline, plainText } from "@/components/InlineText";
+import { xHandle } from "@/lib/social";
 import {
   detectorPages,
   detectorAlternates,
@@ -61,6 +62,8 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: "summary_large_image",
+      site: xHandle,
+      creator: xHandle,
       title: d.metaTitle,
       description: d.metaDescription,
     },
