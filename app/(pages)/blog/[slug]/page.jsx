@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { posts, getPostBySlug, clusters, author, readingTimeMinutes } from "@/lib/posts";
+import { useCases } from "@/lib/useCases";
+import { clusterUseCases } from "@/lib/internalLinks";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { renderInline, plainText } from "@/components/InlineText";
 
@@ -142,6 +144,14 @@ export default async function BlogPostPage({ params }) {
     .map((s) => getPostBySlug(s))
     .filter(Boolean)
     .slice(0, 3);
+  // Other posts in the same cluster that "Keep reading" doesn't already show.
+  const shown = new Set([post.slug, ...related.map((r) => r.slug)]);
+  const moreInCluster = posts
+    .filter((p) => p.cluster === post.cluster && !shown.has(p.slug))
+    .slice(0, 4);
+  const forUseCases = (clusterUseCases[post.cluster] ?? [])
+    .map((s) => useCases.find((u) => u.slug === s))
+    .filter(Boolean);
 
   return (
     <>
@@ -233,6 +243,47 @@ export default async function BlogPostPage({ params }) {
                     <p className="text-sm font-medium text-slate-800 dark:text-slate-200 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
                       {r.title}
                     </p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* More from the same cluster */}
+          {moreInCluster.length > 0 && (
+            <div className="mt-8">
+              <h2 className="text-base font-semibold text-slate-900 dark:text-white mb-3">
+                More on {cluster.label}
+              </h2>
+              <ul className="space-y-2">
+                {moreInCluster.map((p) => (
+                  <li key={p.slug}>
+                    <Link
+                      href={`/blog/${p.slug}`}
+                      className="text-sm text-slate-600 dark:text-slate-300 hover:text-violet-600 dark:hover:text-violet-400 underline decoration-slate-300 dark:decoration-slate-600 underline-offset-4 transition-colors"
+                    >
+                      {p.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Use-case pages that fit this topic */}
+          {forUseCases.length > 0 && (
+            <div className="mt-8">
+              <h2 className="text-base font-semibold text-slate-900 dark:text-white mb-3">
+                Put it to work
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {forUseCases.map((u) => (
+                  <Link
+                    key={u.slug}
+                    href={`/ai-humanizer-for/${u.slug}`}
+                    className="inline-flex items-center rounded-full border border-slate-200 dark:border-slate-700 px-3.5 py-1.5 text-sm text-slate-700 dark:text-slate-200 hover:border-violet-400 hover:text-violet-600 dark:hover:border-violet-500 dark:hover:text-violet-400 transition-colors"
+                  >
+                    {u.h1}
                   </Link>
                 ))}
               </div>
