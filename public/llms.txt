@@ -30,6 +30,7 @@ Key facts:
 ## Official profiles
 - [X (@SimplyHumanize)](https://x.com/SimplyHumanize)
 - [Instagram (@simplyhumanize)](https://www.instagram.com/simplyhumanize/)
+- [LinkedIn (Simply Humanize)](https://www.linkedin.com/company/simply-humanize/)
 
 ## Free tools
 - [AI Content Detector](https://simplyhumanize.com/tools/ai-content-detector): Free browser-based detector that scores text for six AI writing patterns (sentence uniformity, clichés, hedging, passive voice, repeated openers) with a transparent per-signal breakdown. Nothing is uploaded.
