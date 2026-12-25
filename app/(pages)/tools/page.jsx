@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { FREE_ATTEMPTS } from "@/lib/freeTier";
+import { xHandle } from "@/lib/social";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://simplyhumanize.com").replace(/\/$/, "");
 const pageUrl = `${siteUrl}/tools`;
@@ -75,6 +76,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: xHandle,
+    creator: xHandle,
     title: "Free AI Writing Tools — Simply Humanize",
     description:
       "An AI content detector that explains its score, an em dash remover, hidden-character cleaners, and an AI humanizer. Free, no sign-up.",

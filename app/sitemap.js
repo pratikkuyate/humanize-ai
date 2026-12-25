@@ -10,10 +10,10 @@ import { posts } from "@/lib/posts";
  * teaches crawlers to ignore it.
  */
 const staticPages = [
-  { path: "/", lastUpdated: "2026-11-02", changeFrequency: "weekly", priority: 1 },
+  { path: "/", lastUpdated: "2026-12-19", changeFrequency: "weekly", priority: 1 },
   { path: "/pricing", lastUpdated: "2026-11-02", changeFrequency: "monthly", priority: 0.9 },
-  { path: "/about", lastUpdated: "2026-11-02", changeFrequency: "monthly", priority: 0.5 },
-  { path: "/contact", lastUpdated: "2026-11-02", changeFrequency: "monthly", priority: 0.4 },
+  { path: "/about", lastUpdated: "2026-12-19", changeFrequency: "monthly", priority: 0.5 },
+  { path: "/contact", lastUpdated: "2026-12-20", changeFrequency: "monthly", priority: 0.4 },
   { path: "/privacy-policy", lastUpdated: "2026-11-02", changeFrequency: "monthly", priority: 0.3 },
   { path: "/terms", lastUpdated: "2026-11-02", changeFrequency: "monthly", priority: 0.3 },
   { path: "/use-cases", lastUpdated: "2026-11-02", changeFrequency: "monthly", priority: 0.6 },

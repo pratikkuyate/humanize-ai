@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { renderInline, plainText } from "@/components/InlineText";
+import { xHandle } from "@/lib/social";
 import {
   detectorPages,
   detectorAlternates,
@@ -10,11 +11,11 @@ import {
 } from "@/lib/detectorPages";
 
 /**
- * Localized free tools under a landing-page language: /fr/detecteur-ia,
- * /pt/detector-de-ia. Content lives in lib/detectorPages.js; the English
+ * Localized free tools under a landing-page language, e.g. /fr/detecteur-ia,
+ * /de/ki-detektor (the full list is lib/detectorPages.js). Content lives in lib/detectorPages.js; the English
  * original is app/(pages)/tools/ai-content-detector/page.jsx.
  *
- * The URL sits under /fr or /pt on purpose: components/usePaywallLocale.js
+ * The URL sits under the language prefix on purpose: components/usePaywallLocale.js
  * reads that prefix, so a visitor who goes on from here to the humanizer
  * keeps a paywall in their own language.
  */
@@ -61,6 +62,8 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: "summary_large_image",
+      site: xHandle,
+      creator: xHandle,
       title: d.metaTitle,
       description: d.metaDescription,
     },

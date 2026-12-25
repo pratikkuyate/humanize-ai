@@ -4,6 +4,7 @@ import Link from "next/link";
 import { languages, languageAlternates } from "@/lib/languages";
 import { detectorPageFor } from "@/lib/detectorPages";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { xHandle } from "@/lib/social";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://simplyhumanize.com").replace(/\/$/, "");
 
@@ -44,6 +45,8 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: "summary_large_image",
+      site: xHandle,
+      creator: xHandle,
       title: l.metaTitle,
       description: l.metaDescription,
     },
@@ -102,7 +105,7 @@ export default async function LanguagePage({ params }) {
           <p className="text-sm font-semibold text-violet-600 dark:text-violet-400 uppercase tracking-wider mb-4">
             {page.tryFree}
           </p>
-          <HumanizerTool />
+          <HumanizerTool lang={l.slug} />
 
           {detector && (
             <Link

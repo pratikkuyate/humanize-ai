@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { H2, H3, P, UL } from "@/components/ProseHelpers";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { xHandle } from "@/lib/social";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://simplyhumanize.com";
 
@@ -18,6 +19,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: xHandle,
+    creator: xHandle,
     title: "Terms of Service — Simply Humanize",
     description:
       "Read our terms of service. Understand the rules for using the Simply Humanize free AI text humanizer tool.",

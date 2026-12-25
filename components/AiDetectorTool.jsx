@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { scoreText } from "@/lib/aiScore";
+import { countLabel } from "@/lib/currency";
 import { countWords } from "@/lib/wordCount";
 import { track, wordBucket } from "@/lib/analytics";
 import { detectorUi } from "@/lib/detectorUi";
@@ -41,7 +42,7 @@ function scoreTone(score) {
 }
 
 /**
- * @param {{ lang?: "en" | "fr" | "pt" }} props  which word lists the scorer
+ * @param {{ lang?: "en" | "fr" | "pt" | "es" | "de" | "it" | "pl" }} props  which word lists the scorer
  *   uses and which language the interface speaks. Defaults to English.
  */
 export default function AiDetectorTool({ lang = "en" }) {
@@ -120,7 +121,7 @@ export default function AiDetectorTool({ lang = "en" }) {
             <span className="text-slate-600 dark:text-slate-400">
               {wordCount.toLocaleString(ui.numberLocale)}
             </span>{" "}
-            {ui.words}
+            {countLabel(ui.words, wordCount, ui.numberLocale)}
           </span>
           <button
             onClick={handleAnalyze}

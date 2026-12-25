@@ -5,10 +5,10 @@ import { PAYWALL_LANGS } from "@/lib/paywallText";
 
 /**
  * Which language the paywall (preview, upgrade dialog, pass picker, checkout)
- * speaks: "en", "fr", "pt", "es" or "de".
+ * speaks: "en", "fr", "pt", "es", "de", "it" or "pl".
  *
  * In order:
- *   1. The page's language prefix — /fr, /pt, /es, /de. These localized landing
+ *   1. The page's language prefix — /fr, /pt, /es, /de, /it, /pl. These localized landing
  *      pages bring most paying-intent traffic, so they decide first. The choice
  *      is remembered for the tab (sessionStorage) because the upgrade path
  *      leaves them: signup and the account page live at unprefixed URLs.
@@ -56,7 +56,7 @@ function detect() {
 const subscribe = () => () => {};
 const serverSnapshot = () => "en";
 
-/** @returns {"en" | "fr" | "pt" | "es" | "de"} */
+/** @returns {"en" | "fr" | "pt" | "es" | "de" | "it" | "pl"} */
 export function usePaywallLocale() {
   return /** @type {any} */ (useSyncExternalStore(subscribe, detect, serverSnapshot));
 }

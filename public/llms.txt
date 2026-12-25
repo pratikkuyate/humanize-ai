@@ -17,7 +17,7 @@ Key facts:
 - Side-by-side original vs. humanized output; re-run for fresh variations.
 - Includes grammar/clarity cleanup and readability tuning (targets grade 7–9).
 - Best results in English; partial support for major languages (Spanish, French,
-  German, Portuguese).
+  German, Portuguese, Italian, Polish).
 - Pasted text is processed to generate output and is not used to train public models.
 
 ## Main pages
@@ -27,6 +27,11 @@ Key facts:
 - [About](https://simplyhumanize.com/about): What the tool does and how it works.
 - [Contact](https://simplyhumanize.com/contact): Get in touch.
 
+## Official profiles
+- [X (@SimplyHumanize)](https://x.com/SimplyHumanize)
+- [Instagram (@simplyhumanize)](https://www.instagram.com/simplyhumanize/)
+- [LinkedIn (Simply Humanize)](https://www.linkedin.com/company/simply-humanize/)
+
 ## Free tools
 - [AI Content Detector](https://simplyhumanize.com/tools/ai-content-detector): Free browser-based detector that scores text for six AI writing patterns (sentence uniformity, clichés, hedging, passive voice, repeated openers) with a transparent per-signal breakdown. Nothing is uploaded.
 - [Claude Watermark Remover](https://simplyhumanize.com/tools/claude-watermark-remover): Free browser-based remover for the hidden Unicode characters Claude leaves in copied text (narrow no-break spaces, zero-width characters, Unicode tag characters). Explains what the "Claude watermark" actually is; nothing is uploaded.
@@ -34,6 +39,10 @@ Key facts:
 - [Invisible Character Remover](https://simplyhumanize.com/tools/invisible-character-remover): Free browser-based tool that finds and strips zero-width spaces, no-break spaces, byte order marks, direction marks and Unicode tag characters from any text, listing each character found. Keeps emoji joiners intact; nothing is uploaded.
 - [Détecteur IA (French AI detector)](https://simplyhumanize.com/fr/detecteur-ia): The same free browser-based detector, scored with French word lists (formulas like « il convient de souligner », connector chains, être-passives) and a French interface. Nothing is uploaded.
 - [Detector de IA (Portuguese AI detector)](https://simplyhumanize.com/pt/detector-de-ia): The same free browser-based detector, scored with Portuguese word lists (formulas like «vale ressaltar que», connector chains, ser-passives) and a Portuguese interface. Nothing is uploaded.
+- [Detector de IA (Spanish AI detector)](https://simplyhumanize.com/es/detector-de-ia): The same free browser-based detector, scored with Spanish word lists (formulas like «cabe destacar que», connector chains, ser-passives) and a Spanish interface. Nothing is uploaded.
+- [KI-Detektor (German AI detector)](https://simplyhumanize.com/de/ki-detektor): The same free browser-based detector, scored with German word lists (formulas like „Es ist wichtig zu beachten“, Nominalstil, werden-passives) and a German interface. Nothing is uploaded.
+- [Rilevatore AI (Italian AI detector)](https://simplyhumanize.com/it/rilevatore-ai): The same free browser-based detector, scored with Italian word lists (formulas like «è importante sottolineare che», connector chains, essere/venire passives) and an Italian interface. Nothing is uploaded.
+- [Detektor AI (Polish AI detector)](https://simplyhumanize.com/pl/detektor-ai): The same free browser-based detector, scored with Polish word lists (formulas like „Warto zauważyć, że”, noun-heavy phrasing, zostać/być passives) and a Polish interface. Nothing is uploaded.
 - [All free tools](https://simplyhumanize.com/tools): Hub page listing every free Simply Humanize tool, with what each one does and when to use it.
 
 ## Humanize by AI model
@@ -46,6 +55,8 @@ Key facts:
 - [Humaniser un Texte IA (French)](https://simplyhumanize.com/fr): French landing page with the free humanizer embedded; explains the AI-writing tells typical of French text.
 - [KI-Text menschlich machen (German)](https://simplyhumanize.com/de): German landing page with the free humanizer embedded; explains the AI-writing tells typical of German text (incl. Nominalstil).
 - [Humanizar Texto de IA (Portuguese)](https://simplyhumanize.com/pt): Portuguese landing page with the free humanizer embedded; explains the AI-writing tells typical of Portuguese text.
+- [Umanizzatore AI (Italian)](https://simplyhumanize.com/it): Italian landing page with the free humanizer embedded; explains the AI-writing tells typical of Italian text.
+- [Humanizator AI (Polish)](https://simplyhumanize.com/pl): Polish landing page with the free humanizer embedded; explains the AI-writing tells typical of Polish text (incl. noun-heavy phrasing).
 
 ## Humanize by use case
 - [For students](https://simplyhumanize.com/ai-humanizer-for/students): Humanize AI-assisted essays, assignments, and research drafts (follow your school's AI policy).

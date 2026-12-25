@@ -1,5 +1,7 @@
 import { H2, P, UL } from "@/components/ProseHelpers";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import SocialLinks from "@/components/SocialLinks";
+import { xHandle } from "@/lib/social";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://simplyhumanize.com";
 
@@ -17,6 +19,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: xHandle,
+    creator: xHandle,
     title: "Contact Simply Humanize",
     description:
       "Get in touch with the Simply Humanize team. We welcome questions, feedback, bug reports, and partnership inquiries.",
@@ -56,6 +60,10 @@ export default function ContactPage() {
 
         <H2>Response Time</H2>
         <P>We aim to respond within 2 business days. We appreciate your patience.</P>
+
+        <H2>Follow Us</H2>
+        <P>You can also find Simply Humanize on social media. For support, email is still the fastest way to reach us.</P>
+        <SocialLinks variant="list" className="mt-4" />
       </article>
     </div>
   );

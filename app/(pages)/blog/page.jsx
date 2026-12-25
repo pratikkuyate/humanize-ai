@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { posts, clusters, readingTimeMinutes } from "@/lib/posts";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { xHandle } from "@/lib/social";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://simplyhumanize.com").replace(/\/$/, "");
 
@@ -18,6 +19,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: xHandle,
+    creator: xHandle,
     title: "Blog — AI Writing Patterns, Detectors & Humanizing Guides",
     description:
       "Honest, hands-on writing about AI text: the patterns that give it away, how detectors really work, and practical guides to making AI-assisted drafts sound like you.",

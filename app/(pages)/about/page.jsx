@@ -2,6 +2,8 @@ import Link from "next/link";
 import { H2, P } from "@/components/ProseHelpers";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { ExternalLink } from "@/components/InlineText";
+import { FREE_ATTEMPTS, FREE_MAX_WORDS } from "@/lib/freeTier";
+import { xHandle } from "@/lib/social";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://simplyhumanize.com";
 
@@ -19,6 +21,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: xHandle,
+    creator: xHandle,
     title: "About Simply Humanize",
     description:
       "Learn about Simply Humanize — a free tool that rewrites AI-generated text from ChatGPT, Claude, and Gemini into natural, human-sounding writing.",
@@ -53,8 +57,13 @@ export default function AboutPage() {
         <P>
           You paste AI-generated text into the tool. We send it to the{" "}
           <ExternalLink href="https://ai.google.dev/gemini-api/docs">Google Gemini API</ExternalLink> with
-          humanization-focused instructions. The rewritten text comes back in seconds — ready to
-          copy, edit, or publish. No account needed. No data stored.
+          humanization-focused instructions. The rewritten text comes back next to your original,
+          ready for you to review and edit. No account needed, and we don't keep the text you
+          submit once the result is returned. See the{" "}
+          <Link href="/privacy-policy" className="text-violet-600 dark:text-violet-400 underline underline-offset-2">
+            privacy policy
+          </Link>{" "}
+          for exactly what is and isn't stored.
         </P>
 
         <H2>What We Believe</H2>
@@ -65,10 +74,20 @@ export default function AboutPage() {
           don't make promises about AI detection bypass or factual accuracy.
         </P>
 
-        <H2>Free to Use</H2>
+        <H2>Free to Use, With an Optional Pass</H2>
         <P>
-          Simply Humanize is free. No subscription, no account, no credit card. Paste your text and
-          get results instantly.
+          The humanizer is free for {FREE_ATTEMPTS} runs a day, up to{" "}
+          {FREE_MAX_WORDS.toLocaleString("en-US")} words each, with no account and no credit card.
+          The AI detector, watermark remover, em dash remover, and invisible character remover are
+          free with no usage limit, because they run entirely in your browser.
+        </P>
+        <P>
+          If you need more, a one-time Pro pass removes the daily cap and the word limit. It is not
+          a subscription and does not renew. Current prices are on the{" "}
+          <Link href="/pricing" className="text-violet-600 dark:text-violet-400 underline underline-offset-2">
+            pricing page
+          </Link>
+          .
         </P>
 
         <div className="mt-10">

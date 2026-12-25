@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { detectorPages } from "@/lib/detectorPages";
+import SocialLinks from "@/components/SocialLinks";
 
 const pageLinks = [
   { label: "Pricing", href: "/pricing" },
@@ -12,8 +14,12 @@ const pageLinks = [
 
 const toolLinks = [
   { label: "AI Content Detector", href: "/tools/ai-content-detector" },
-  { label: "Détecteur IA (FR)", href: "/fr/detecteur-ia", hrefLang: "fr" },
-  { label: "Detector de IA (PT)", href: "/pt/detector-de-ia", hrefLang: "pt" },
+  // Every localized detector, from lib/detectorPages.js so new ones appear here.
+  ...detectorPages.map((d) => ({
+    label: `${d.breadcrumbLabel} (${d.lang.toUpperCase()})`,
+    href: d.path,
+    hrefLang: d.hreflang,
+  })),
   { label: "Claude Watermark Remover", href: "/tools/claude-watermark-remover" },
   { label: "Em Dash Remover", href: "/tools/em-dash-remover" },
   { label: "Invisible Character Remover", href: "/tools/invisible-character-remover" },
@@ -32,6 +38,8 @@ const languageLinks = [
   { label: "Français", href: "/fr", hrefLang: "fr" },
   { label: "Deutsch", href: "/de", hrefLang: "de" },
   { label: "Português", href: "/pt", hrefLang: "pt" },
+  { label: "Italiano", href: "/it", hrefLang: "it" },
+  { label: "Polski", href: "/pl", hrefLang: "pl" },
 ];
 
 const linkClass =
@@ -51,6 +59,7 @@ export default function SiteFooter() {
             <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
               Writing enhancement and editing tool
             </p>
+            <SocialLinks className="mt-4" />
           </div>
 
           {/* Pages */}

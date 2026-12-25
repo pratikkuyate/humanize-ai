@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import ClarityAnalytics from "../components/ClarityAnalytics";
+import { xHandle } from "../lib/social";
 
 export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://simplyhumanize.com/"),
@@ -19,7 +20,6 @@ export const metadata = {
     "humanize ChatGPT text",
     "humanize Claude text",
     "AI to human text converter",
-    "bypass AI detection",
     "make AI text human",
     "AI writing humanizer",
     "free AI humanizer",
@@ -55,8 +55,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: "@humanizerai",
-    creator: "@humanizerai",
+    site: xHandle,
+    creator: xHandle,
     images: ["/opengraph-image"],
   },
   icons: {
@@ -68,6 +68,7 @@ export const metadata = {
   verification: {
     other: {
       "msvalidate.01": "E34583B052A0EA4D5C1A62E0FAF8A855",
+      "business-profile-verification": "_tf2O7le1IVkm9Rp4jGEeq3vVqGVzF5Y-rDoChkJRMo",
     },
   },
 };

@@ -4,6 +4,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import EmDashRemoverTool from "@/components/EmDashRemoverTool";
 import { renderInline, plainText } from "@/components/InlineText";
 import { EM_DASH_STYLES } from "@/lib/emDash";
+import { xHandle } from "@/lib/social";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://simplyhumanize.com").replace(/\/$/, "");
 const pagePath = "/tools/em-dash-remover";
@@ -35,6 +36,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: xHandle,
+    creator: xHandle,
     title: "Em Dash Remover — Replace AI Em Dashes Free",
     description: "Replace every em dash with ordinary punctuation in one click. Free, private, no sign-up.",
     images: ["/opengraph-image"],

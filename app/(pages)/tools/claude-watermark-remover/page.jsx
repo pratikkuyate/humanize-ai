@@ -3,6 +3,7 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import WatermarkRemoverTool from "@/components/WatermarkRemoverTool";
 import { ExternalLink, renderInline, plainText } from "@/components/InlineText";
+import { xHandle } from "@/lib/social";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://simplyhumanize.com").replace(/\/$/, "");
 const pagePath = "/tools/claude-watermark-remover";
@@ -42,6 +43,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: xHandle,
+    creator: xHandle,
     title: "Claude Watermark Remover — Free & Instant",
     description:
       "Strip the hidden Unicode characters Claude leaves in copied text in one click. Free, private, no sign-up.",

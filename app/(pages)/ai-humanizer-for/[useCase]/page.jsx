@@ -2,8 +2,11 @@ import { notFound } from "next/navigation";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCases } from "@/lib/useCases";
+import { getPostBySlug, clusters } from "@/lib/posts";
+import { useCasePosts } from "@/lib/internalLinks";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { renderInline, plainText } from "@/components/InlineText";
+import { xHandle } from "@/lib/social";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://simplyhumanize.com";
 
@@ -36,6 +39,8 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: "summary_large_image",
+      site: xHandle,
+      creator: xHandle,
       title: uc.metaTitle,
       description: uc.metaDescription,
     },
@@ -58,6 +63,7 @@ export default async function UseCasePage({ params }) {
   const { useCase } = await params;
   const uc = useCases.find((u) => u.slug === useCase);
   if (!uc) notFound();
+  const guides = (useCasePosts[uc.slug] ?? []).map((s) => getPostBySlug(s)).filter(Boolean);
 
   return (
     <>
@@ -142,26 +148,48 @@ export default async function UseCasePage({ params }) {
             </div>
           </div>
 
-          {/* Sibling use cases */}
+          {/* Guides from the blog */}
+          {guides.length > 0 && (
+            <div className="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+              <h2 className="text-base font-semibold text-slate-900 dark:text-white mb-4">
+                Guides worth reading
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {guides.map((p) => (
+                  <Link
+                    key={p.slug}
+                    href={`/blog/${p.slug}`}
+                    className="group rounded-lg border border-slate-200 dark:border-slate-700 p-4 hover:border-violet-400 dark:hover:border-violet-500 transition-colors"
+                  >
+                    <p className="text-xs text-violet-600 dark:text-violet-400 mb-1">
+                      {clusters[p.cluster].label}
+                    </p>
+                    <p className="text-sm font-medium text-slate-800 dark:text-slate-200 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
+                      {p.title}
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Sibling use cases: all of them, so none depends on the hub alone */}
           {(() => {
-            const siblings = useCases.filter((u) => u.slug !== uc.slug).slice(0, 3);
+            const siblings = useCases.filter((u) => u.slug !== uc.slug);
             return (
               <div className="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
                 <h2 className="text-base font-semibold text-slate-900 dark:text-white mb-4">
                   More use cases
                 </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {siblings.map((s) => (
                     <Link
                       key={s.slug}
                       href={`/ai-humanizer-for/${s.slug}`}
-                      className="group rounded-lg border border-slate-200 dark:border-slate-700 p-4 hover:border-violet-400 dark:hover:border-violet-500 transition-colors"
+                      className="group rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-3 hover:border-violet-400 dark:hover:border-violet-500 transition-colors"
                     >
                       <p className="text-sm font-medium text-slate-800 dark:text-slate-200 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
                         {s.h1}
-                      </p>
-                      <p className="text-violet-600 dark:text-violet-400 mt-1 text-xs">
-                        Learn more →
                       </p>
                     </Link>
                   ))}

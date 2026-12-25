@@ -3,6 +3,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import WatermarkRemoverTool from "@/components/WatermarkRemoverTool";
 import { ExternalLink, renderInline, plainText } from "@/components/InlineText";
 import { KNOWN_CHAR_COUNT } from "@/lib/watermarkChars";
+import { xHandle } from "@/lib/social";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://simplyhumanize.com").replace(/\/$/, "");
 const pagePath = "/tools/invisible-character-remover";
@@ -25,6 +26,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: xHandle,
+    creator: xHandle,
     title: "Invisible Character Remover — Free & Private",
     description: "Find and strip zero-width spaces and other hidden characters from any text. Free, no sign-up.",
     images: ["/opengraph-image"],

@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { useCurrency } from "@/components/useCurrency";
 import { usePaywallLocale } from "@/components/usePaywallLocale";
 import { getPaywallText } from "@/lib/paywallText";
-import { formatMoney, numberLocale } from "@/lib/currency";
+import { formatCount, formatMoney, numberLocale } from "@/lib/currency";
 import { passPrice, cheapestPassIn } from "@/lib/pricing";
 
 /**
@@ -31,7 +31,7 @@ export function usePaywall() {
       formatMoney(passPrice(pass, currency).amount / pass.days, currency, lang, {
         alwaysCents: true,
       });
-    const num = (n) => Number(n).toLocaleString(numberLocale(lang));
+    const num = (n) => formatCount(n, numberLocale(lang));
 
     return { lang, currency, t, price, perDay, num, cheapest: cheapestPassIn(currency) };
   }, [lang, currency]);
